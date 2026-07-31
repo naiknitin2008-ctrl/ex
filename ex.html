@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ interactive counter · mini project</title>
+  <!-- All CSS and JavaScript are inside this single HTML file.
+       Just save, open in VS Code, and launch with Live Server. -->
+  <style>
+    /* ----- global reset & typography ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, #f7f9fc 0%, #e9edf4 100%);
+      padding: 1.5rem;
+    }
+
+    /* ----- main card ----- */
+    .card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      padding: 2.8rem 3.2rem;
+      box-shadow: 0 20px 40px rgba(0, 10, 30, 0.15),
+                  0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      width: 100%;
+      max-width: 520px;
+      transition: 0.2s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      box-shadow: 0 28px 48px rgba(0, 10, 30, 0.2);
+    }
+
+    /* ----- title & subtitle ----- */
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1a2639;
+      margin-bottom: 0.25rem;
+    }
+
+    .sub {
+      font-size: 0.95rem;
+      color: #4a5568;
+      background: rgba(0, 0, 0, 0.03);
+      display: inline-block;
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      margin-bottom: 1.8rem;
+    }
+
+    /* ----- counter display ----- */
+    .counter-display {
+      background: white;
+      border-radius: 4rem;
+      padding: 0.8rem 1.2rem;
+      margin: 1.8rem 0 2.5rem 0;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.04), 0 8px 18px rgba(0,20,40,0.06);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    #counterValue {
+      font-size: 5.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b1e33;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      transition: 0.08s ease;
+    }
+
+    /* ----- button grid ----- */
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-top: 0.6rem;
+    }
+
+    .btn {
+      border: none;
+      background: white;
+      padding: 0.9rem 1.8rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-width: 88px;
+      flex: 1 0 auto;
+      color: #1f2a44;
+      background: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: white;
+      box-shadow: 0 12px 20px rgba(0, 20, 40, 0.08);
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    /* specific button styles */
+    .btn-increment {
+      background: #1e2f4b;
+      color: white;
+      border: 1px solid #2a3f5e;
+      box-shadow: 0 8px 16px rgba(20, 50, 90, 0.12);
+    }
+
+    .btn-increment:hover {
+      background: #263b5a;
+      border-color: #3a5277;
+      color: white;
+    }
+
+    .btn-decrement {
+      background: #eef2f7;
+      color: #1f2a44;
+    }
+
+    .btn-decrement:hover {
+      background: #f8faff;
+    }
+
+    .btn-reset {
+      background: rgba(235, 240, 248, 0.7);
+      color: #2c3e5a;
+      border: 1px solid rgba(200, 212, 230, 0.5);
+    }
+
+    .btn-reset:hover {
+      background: #ffffff;
+    }
+
+    .btn-random {
+      background: #dce5f0;
+      color: #142433;
+      border: 1px solid rgba(180, 200, 225, 0.4);
+    }
+
+    .btn-random:hover {
+      background: #e9f0fa;
+    }
+
+    /* ----- footer / extra style ----- */
+    .footer-note {
+      margin-top: 2.2rem;
+      font-size: 0.8rem;
+      color: #5b6f89;
+      letter-spacing: 0.02em;
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+      padding-top: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .footer-note span {
+      background: rgba(0, 0, 0, 0.02);
+      padding: 0.1rem 0.7rem;
+      border-radius: 30px;
+    }
+
+    /* responsive fine-tune */
+    @media (max-width: 480px) {
+      .card { padding: 1.8rem 1.5rem; }
+      #counterValue { font-size: 4.6rem; }
+      .btn { min-width: 70px; padding: 0.7rem 1rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <h1>➰ counter</h1>
+    <div class="sub">interactive · vanilla JS</div>
+
+    <!-- counter display -->
+    <div class="counter-display">
+      <span id="counterValue">0</span>
+    </div>
+
+    <!-- action buttons -->
+    <div class="button-grid">
+      <button class="btn btn-decrement" id="decrementBtn" aria-label="decrease by 1">− 1</button>
+      <button class="btn btn-increment" id="incrementBtn" aria-label="increase by 1">+ 1</button>
+      <button class="btn btn-reset" id="resetBtn" aria-label="reset to zero">↺ reset</button>
+      <button class="btn btn-random" id="randomBtn" aria-label="set random value">🎲 random</button>
+    </div>
+
+    <!-- small extra info -->
+    <div class="footer-note">
+      <span>count · <span id="parityIndicator">even</span></span>
+    </div>
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    (function() {
+      "use strict";
+
+      // ----- DOM refs -----
+      const counterDisplay = document.getElementById('counterValue');
+      const decrementBtn = document.getElementById('decrementBtn');
+      const incrementBtn = document.getElementById('incrementBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const randomBtn = document.getElementById('randomBtn');
+      const paritySpan = document.getElementById('parityIndicator');
+
+      // ----- state -----
+      let count = 0;          // current numeric value
+      const MIN = -999;       // safety limits (optional)
+      const MAX = 999;
+
+      // ----- helper: update UI (display + parity) -----
+      function updateUI() {
+        // update counter text
+        counterDisplay.textContent = count;
+
+        // update parity indicator (even / odd)
+        if (count % 2 === 0) {
+          paritySpan.textContent = 'even';
+          paritySpan.style.color = '#1a5a7a';
+        } else {
+          paritySpan.textContent = 'odd';
+          paritySpan.style.color = '#b13e4b';
+        }
+
+        // (optional) small visual feedback: if count is zero, make it subtle
+        if (count === 0) {
+          counterDisplay.style.color = '#0b1e33';
+        } else {
+          counterDisplay.style.color = '#0b1e33';
+        }
+      }
+
+      // ----- core actions -----
+      function increment() {
+        if (count < MAX) {
+          count++;
+          updateUI();
+        } else {
+          // subtle alert if you prefer, but we just ignore beyond MAX
+          // you could also add a quick flash, but we keep it silent.
+          // we still call updateUI for safety
+          updateUI();
+        }
+      }
+
+      function decrement() {
+        if (count > MIN) {
+          count--;
+          updateUI();
+        } else {
+          updateUI();
+        }
+      }
+
+      function reset() {
+        count = 0;
+        updateUI();
+      }
+
+      function randomize() {
+        // random integer between -50 and 50 (inclusive)
+        const minRand = -50;
+        const maxRand = 50;
+        const randomValue = Math.floor(Math.random() * (maxRand - minRand + 1)) + minRand;
+        count = randomValue;
+        updateUI();
+      }
+
+      // ----- attach event listeners (with defensive checks) -----
+      if (incrementBtn) {
+        incrementBtn.addEventListener('click', increment);
+      }
+      if (decrementBtn) {
+        decrementBtn.addEventListener('click', decrement);
+      }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', reset);
+      }
+      if (randomBtn) {
+        randomBtn.addEventListener('click', randomize);
+      }
+
+      // optional: keyboard shortcuts (bonus)
+      document.addEventListener('keydown', function(e) {
+        // if the user is typing in an input, we don't want to interfere
+        const tag = e.target.tagName.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.key === 'ArrowUp' || e.key === '=' || e.key === '+') {
+          e.preventDefault();
+          increment();
+        } else if (e.key === 'ArrowDown' || e.key === '-' || e.key === '_') {
+          e.preventDefault();
+          decrement();
+        } else if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          reset();
+        } else if (e.key === 'x' || e.key === 'X') {
+          e.preventDefault();
+          randomize();
+        }
+      });
+
+      // ----- extra: double-click on counter resets? (nice to have) -----
+      if (counterDisplay) {
+        counterDisplay.addEventListener('dblclick', function() {
+          reset();
+        });
+        // also add a tiny tooltip
+        counterDisplay.title = 'double‑click to reset';
+      }
+
+      // ----- init UI (start at zero) -----
+      updateUI();
+
+      // log a friendly message to console (just for fun)
+      console.log('✨ Counter mini project ready!');
+      console.log('Use buttons, or keyboard: ↑/↓  +/-  R=reset  X=random');
+    })();
+  </script>
+
+</body>
+</html>
